@@ -24,14 +24,27 @@ void auto_zeichnen(float licht, float tuer, int innen, float radio_t, int bremse
     /* Unterbau: Seitenteile statt Vollkasten, damit man hineinsehen kann */
     r_box(1.75f, .62f, 0, 1.1f, .62f, 1.72f, LACK);                 /* Vorbau (Motorhaube) */
     r_box(-1.95f, .63f, 0, .7f, .62f, 1.72f, LACK);                 /* Heck */
-    r_box(-.1f, .42f, 0, 3.0f, .24f, 1.72f, LACK);                  /* Boden */
-    r_quad(v3(1.2f, .92f, -.86f), v3(1.2f, .3f, -.86f), v3(-1.6f, .3f, -.86f), v3(-1.6f, .92f, -.86f), LACK | F_ZWEI);   /* Seite links */
+    r_box(-.1f, .33f, 0, 3.0f, .06f, 1.72f, LACK);                  /* Boden (Fußraum tief, wie im Original y ≈ .32) */
+    r_box(-.1f, .33f, 0, 2.9f, .07f, 1.6f, M(R_GRAU, 1));             /* Bodenteppich */
+    /* Seite links (Fahrerseite): Stück vor der Tür, Stück hinter der Tür, dazwischen die Tür */
+    r_quad(v3(1.2f, .92f, -.86f), v3(1.2f, .3f, -.86f), v3(1.08f, .3f, -.86f), v3(1.08f, .92f, -.86f), LACK | F_ZWEI);
+    r_quad(v3(-.33f, .92f, -.86f), v3(-.33f, .3f, -.86f), v3(-1.6f, .3f, -.86f), v3(-1.6f, .92f, -.86f), LACK | F_ZWEI);
+    r_boxo(.65f, .62f, -.87f, 3.2f, .03f, .02f, M(R_WEISS, 7));
+    r_boxo(-1.48f, .62f, -.87f, 2.3f, .03f, .02f, M(R_WEISS, 7));
+    /* Fahrertür: Drehpunkt vorn (x 1.08), schwenkt nach außen (−z) wie im Original */
     om_push();
-    if (tuer > 0) { OM = m_mul(OM, m_trans(.85f, 0, -.86f)); om_mul(m_rotY(-tuer)); OM = m_mul(OM, m_trans(-.85f, 0, .86f)); }
+    OM = m_mul(OM, m_mul(m_trans(1.08f, 0, -.86f), m_rotY(-tuer)));
+    r_quad(v3(0, .92f, 0), v3(0, .3f, 0), v3(-1.41f, .3f, 0), v3(-1.41f, .92f, 0), LACK | F_ZWEI);          /* Außenblech */
+    r_box(-.7f, .62f, .03f, 1.36f, .56f, .03f, M(R_GRAU, 3));                                                /* Verkleidung innen */
+    r_box(-.7f, .9f, .06f, 1.3f, .05f, .08f, M(R_GRAU, 2));                                                  /* Brüstung */
+    r_boxo(-.7f, .62f, -.01f, 1.41f, .03f, .02f, M(R_WEISS, 7));                                             /* Zierleiste */
+    r_box(-1.2f, .82f, -.02f, .1f, .025f, .02f, M(R_WEISS, 9) | F_GLANZ);                                    /* Griff */
+    stab(v3(0, .93f, 0), v3(-.63f, 1.44f, .08f), .03f, LACK);                                                /* Fensterrahmen */
+    stab(v3(-.63f, 1.44f, .08f), v3(-1.38f, 1.44f, .08f), .03f, LACK);
+    stab(v3(-1.38f, 1.44f, .08f), v3(-1.41f, .93f, 0), .03f, LACK);
     om_pop();
     r_quad(v3(1.2f, .92f, .86f), v3(1.2f, .3f, .86f), v3(-1.6f, .3f, .86f), v3(-1.6f, .92f, .86f), LACK | F_ZWEI);
     /* Zierleiste und Chromstoßstangen */
-    r_boxo(0, .62f, -.87f, 4.5f, .03f, .02f, M(R_WEISS, 7));
     r_boxo(0, .62f, .87f, 4.5f, .03f, .02f, M(R_WEISS, 7));
     r_box(2.33f, .42f, 0, .12f, .16f, 1.76f, M(R_WEISS, 6) | F_GLANZ);
     r_box(-2.33f, .42f, 0, .12f, .16f, 1.76f, M(R_WEISS, 6) | F_GLANZ);
@@ -153,7 +166,7 @@ void pose_sitzen(Pose *p)
 {
     memset(p, 0, sizeof *p);
     p->handL = v3(.17f, .47f, .5f); p->handR = v3(-.17f, .47f, .5f);
-    p->fussL = v3(.12f, -.42f, .78f); p->fussR = v3(-.14f, -.42f, .8f);
+    p->fussL = v3(.1f, -.06f, .8f); p->fussR = v3(-.12f, -.06f, .8f);
     p->augen = 1;
 }
 void pose_stehen(Pose *p)
@@ -226,13 +239,14 @@ void figur(const Pose *P)
             r_ell(v3(0, .17f, -.005f), .128f, .158f, .135f, 8, 5, haar, 0, .6f, .12f, .88f);
             r_ell(v3(0, .17f, 0), .122f, .155f, .13f, 8, 2, haar, 0, .22f, 0, 1);
             r_box(0, -.02f, -.07f, .27f, .34f, .1f, haar);
-            r_box(0, .1f, rz - .005f, .04f, .01f + P->mund * .025f, .01f, M(R_ROT, 6) | g);
+            r_box(0, .1f, rz - .005f, .046f, .016f + P->mund * .028f, .012f, M(R_ROT, 9) | g);
         } else {
             /* Haarkranz, Bart, Schnurrbart, Mund */
             r_ell(v3(0, .16f, .005f), .123f, .152f, .132f, 8, 2, haar, .42f, .62f, .25f, .75f);
             r_ell(v3(0, .155f, .012f), .127f, .155f, .138f, 8, 4, M(R_BART, 5) | g | F_GLANZ, .55f, 1, -.27f, .27f);
             r_box(0, .135f, rz + .012f, .09f, .02f, .02f, M(R_BART, 3) | g);
-            r_box(0, .1f, rz + .018f, .05f, .008f + P->mund * .03f, .01f, M(R_GRAU, 0) | g);
+            r_box(0, .1f, rz + .016f, .062f, .02f + P->mund * .034f, .012f, M(R_ROT, 8) | g);                 /* Lippen */
+            if (P->mund > .08f) r_box(0, .1f, rz + .023f, .042f, P->mund * .03f, .008f, M(R_ROT, 2) | g);   /* offener Mund */
         }
     }
     om_pop();

@@ -179,9 +179,11 @@ static void kopfGroove(Pose *p, float T, int chorus, float stark)
 static V3 VS_VON = {-1.2f, 0, -5.6f}, VS_W = {-.48f, 0, -1.42f}, VS_E = {-.15f, 0, -1.36f};
 static float vsTuer(float V)
 {
-    if (V < 4.6f) return 0;
-    if (V < 5.4f) return 1.05f * smoothf((V - 4.6f) / .5f);
-    if (V < 6.45f) return 1.05f * (1 - smoothf((V - 6.0f) / .45f));
+    const float a = 4.6f, z = 6.45f, AUF = .8f, HALB = .22f;   /* intro.json tuerAuf/tuerZu, 65-intro.js */
+    if (V < a) return 0;
+    if (V < 5.45f) return AUF * smoothf((V - a) / .55f);
+    if (V < z - .38f) return lerpf(AUF, HALB, smoothf((V - 5.45f) / .6f));
+    if (V < z) { float u = (V - (z - .38f)) / .38f; return HALB * (1 - u * u); }
     return 0;
 }
 

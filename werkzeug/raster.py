@@ -9,6 +9,7 @@ out, a, b, step = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), float(sys
 Ts = []; t = a
 while t <= b + 1e-6: Ts.append(t); t += step
 PW, PH = 240, 100
+import os; PW = int(os.environ.get("PW", PW)); PH = PW * 100 // 240
 B = Image.new('RGB', (4 * (2 * PW + 12), ((len(Ts) + 3) // 4) * (PH + 14)), (30, 30, 30)); d = ImageDraw.Draw(B)
 for i, T in enumerate(Ts):
     x = (i % 4) * (2 * PW + 12); y = (i // 4) * (PH + 14)
