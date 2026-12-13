@@ -1,0 +1,20 @@
+BEVOR ICH NICHTS MEHR FUEHLE - eine Demo fuer die Dave Box
+==========================================================
+
+Eine DOS-Demo in Echtzeit-3D zum ganzen Lied "Bevor ich nichts mehr
+fuehle" von ProDMusicKI (mit Intro 5:26 Minuten), nach dem Musikvideo:
+Ein Mann faehrt nachts durch Regen, Neon und Blitze an Hafen und Meer
+entlang, denkt an sie zurueck und haelt am Morgen am Wasser. Gleiche
+Schnitte, Kamerafahrten, Farben und Texte wie im Video. Bild und Ton
+laufen im Takt.
+
+Start:      DEMO.EXE
+Beenden:    ESC
+Optionen:   DEMO -t 120      ab Sekunde 120 starten
+            DEMO -nosound    ohne Ton (Zeit vom PC-Takt)
+
+Braucht:    Pentium oder besser, VGA, Sound Blaster (BLASTER-Variable),
+            ca. 16 MB Speicher. LIED.RAW muss neben DEMO.EXE liegen.
+Technik:    Eigene 3D-Engine (Z-Puffer, Licht, Nebel, Spiegel, Regen),
+            VGA Mode 13h, 8-Bit-PCM 22 kHz ueber Sound-Blaster-DMA
+            (Auto-Init), Bild folgt der Abspielposition. DJGPP, CWSDPMI.
