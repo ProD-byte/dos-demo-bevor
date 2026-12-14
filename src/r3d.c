@@ -106,7 +106,7 @@ void r_clear_z(void) { memset(zbuf, 0, sizeof zbuf); }
 static int shade(int mat, V3 c, V3 n)
 {
     int r = mat & 15, lv = (mat >> 4) & 15, i;
-    if (L_tint) { if (r == R_HAUT) r = R_ROT; else if (r == R_HOOD) { r = R_AUTO; lv = lv + 3 > 15 ? 15 : lv + 3; } }
+    if (L_tint) { if (r == R_HAUT) lv = lv > 0 ? lv - 1 : 0; else if (r == R_HOOD) { r = R_GRAU; lv = lv > 1 ? lv - 1 : 0; } }   /* Waschsalon: Haut warm, Hoodie grau (wie im aktuellen Video) */
     float L, d, lvl;
     V3 dc = vsub(c, CAM_p);
     float dist = vlen(dc);

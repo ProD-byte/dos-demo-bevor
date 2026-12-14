@@ -179,13 +179,13 @@ void pose_stehen(Pose *p)
 
 void figur(const Pose *P)
 {
-    int haut = M(R_HAUT, 10), stoff = P->frau ? M(R_ROT, 7) : M(R_HOOD, 9), hose = P->frau ? M(R_BART, 2) : M(R_AUTO, 4);
-    int haar = M(R_BART, 2), g = P->geist ? F_GEIST : 0, s;
+    int haut = M(R_HAUT, 10), stoff = P->frau ? M(R_STEIN, 13) : M(R_HOOD, 9), hose = P->frau ? M(R_BART, 2) : M(R_AUTO, 4);
+    int haar = P->frau ? M(R_BART, 6) : M(R_BART, 3), g = P->geist ? F_GEIST : 0, s;
     M34 T;
     V3 schulter[2], huefte[2];
-    if (P->geist) {   /* Erscheinung: blass, lila, halb durchsichtig */
+    if (P->geist) {   /* Erscheinung: blass, halb durchsichtig */
         int k = P->geist;   /* 1..15: Helligkeit */
-        haut = M(R_WEISS, k * 11 / 15) | F_EMIS; stoff = M(R_LILA, k * 9 / 15) | F_EMIS; hose = M(R_LILA, k * 6 / 15) | F_EMIS; haar = M(R_LILA, k * 4 / 15) | F_EMIS;
+        haut = M(R_WEISS, k * 11 / 15) | F_EMIS; stoff = M(R_STEIN, k * 12 / 15) | F_EMIS; hose = M(R_HAUT, k * 8 / 15) | F_EMIS; haar = M(R_BART, k * 7 / 15) | F_EMIS;   /* blass, weiß-rosa wie im aktuellen Video */
     }
     haut |= g | F_GLANZ; stoff |= g; hose |= g; haar |= g;
     /* Beine (im Beckenraum) */
@@ -242,11 +242,11 @@ void figur(const Pose *P)
             r_box(0, .1f, rz - .005f, .046f, .016f + P->mund * .028f, .012f, M(R_ROT, 9) | g);
         } else {
             /* Haarkranz, Bart, Schnurrbart, Mund */
-            r_ell(v3(0, .16f, .005f), .123f, .152f, .132f, 8, 2, haar, .42f, .62f, .25f, .75f);
-            r_ell(v3(0, .155f, .012f), .127f, .155f, .138f, 8, 4, M(R_BART, 5) | g | F_GLANZ, .55f, 1, -.27f, .27f);
-            r_box(0, .135f, rz + .012f, .09f, .02f, .02f, M(R_BART, 3) | g);
-            r_box(0, .1f, rz + .016f, .062f, .02f + P->mund * .034f, .012f, M(R_ROT, 8) | g);                 /* Lippen */
-            if (P->mund > .08f) r_box(0, .1f, rz + .023f, .042f, P->mund * .03f, .008f, M(R_ROT, 2) | g);   /* offener Mund */
+            r_ell(v3(0, .16f, .005f), .122f, .151f, .131f, 8, 2, M(R_HAUT, 8) | g, .5f, .62f, .3f, .7f);
+            r_ell(v3(0, .155f, .012f), .126f, .155f, .137f, 8, 4, M(R_BART, 6) | g | F_GLANZ, .62f, 1, -.17f, .17f);
+            r_box(0, .135f, rz + .01f, .08f, .018f, .02f, M(R_BART, 5) | g);
+            r_box(0, .1f, rz + .016f, .052f, .016f + P->mund * .034f, .012f, M(R_ZIEGEL, 6) | g);              /* Lippen */
+            if (P->mund > .08f) r_box(0, .1f, rz + .023f, .036f, P->mund * .03f, .008f, M(R_GRAU, 0) | g);   /* offener Mund */
         }
     }
     om_pop();
